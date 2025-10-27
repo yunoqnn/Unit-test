@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="MeetingPlanner" default="test" basedir=".">
+    
+    <property name="src.main" value="src/main/java"/>
+    <property name="src.test" value="src/test/java"/>
+    <property name="build.main" value="build/main"/>
+    <property name="build.test" value="build/test"/>
+    <property name="lib" value="lib"/>
+    <property name="docs" value="docs"/>
+    <property name="reports" value="reports"/>
+    
+    <path id="classpath">
+        <fileset dir="${lib}" includes="*.jar"/>
+        <pathelement location="${build.main}"/>
+        <pathelement location="${build.test}"/>
+    </path>
+    
+    <target name="init">
+        <mkdir dir="${build.main}"/>
+        <mkdir dir="${build.test}"/>
+        <mkdir dir="${docs}"/>
+        <mkdir dir="${reports}"/>
+    </target>
+    
+    <target name="compile-main" depends="init">
+        <javac srcdir="${src.main}" destdir="${build.main}" classpathref="classpath"/>
+    </target>
+    
+    <target name="compile-test" depends="compile-main">
+        <javac srcdir="${src.test}" destdir="${build.test}" classpathref="classpath"/>
+    </target>
+    
+    <target name="test" depends="compile-test">
+        <junit printsummary="yes" haltonfailure="no">
+            <classpath refid="classpath"/>
+            <formatter type="xml"/>
+            <test name="edu.sc.csce747.MeetingPlanner.CalendarTest" todir="${reports}"/>
+            <test name="edu.sc.csce747.MeetingPlanner.MeetingTest" todir="${reports}"/>
+            <test name="edu.sc.csce747.MeetingPlanner.PersonTest" todir="${reports}"/>
+            <test name="edu.sc.csce747.MeetingPlanner.RoomTest" todir="${reports}"/>
+            <test name="edu.sc.csce747.MeetingPlanner.OrganizationTest" todir="${reports}"/>
+        </junit>
+    </target>
+    
+    <target name="javadoc" depends="compile-main">
+        <javadoc sourcepath="${src.main}" destdir="${docs}" 
+                 packagenames="edu.sc.csce747.MeetingPlanner.*"
+                 classpathref="classpath"/>
+    </target>
+    
+</project>
